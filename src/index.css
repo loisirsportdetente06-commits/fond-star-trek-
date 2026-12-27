@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-lcars: "Antonio", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-condensed: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-lcars-orange: #ff9900;
+  --color-lcars-amber: #ffcc66;
+  --color-lcars-coral: #cc6666;
+  --color-lcars-purple: #9999ff;
+  --color-lcars-violet: #cc99cc;
+  --color-lcars-cyan: #66ccff;
+  --color-lcars-blue: #5588ff;
+  --color-lcars-peach: #ff9966;
+  --color-lcars-rose: #ff6699;
+}
+
+:root {
+  --lcars-bg: #000000;
+  --lcars-primary: #ff9900;
+  --lcars-secondary: #9999ff;
+  --lcars-accent: #66ccff;
+  --lcars-amber: #ffcc66;
+  --lcars-coral: #cc6666;
+  --lcars-violet: #cc99cc;
+  --lcars-sidebar-w: clamp(128px, 13.5vw, 200px);
+  --lcars-bar-h: clamp(40px, 5.4vh, 56px);
+  --lcars-gap: 6px;
+}
+
+/* Thèmes de couleurs LCARS sélectionnables */
+[data-lcars-theme="nemesis"] {
+  --lcars-primary: #5588ff;
+  --lcars-secondary: #66ccff;
+  --lcars-accent: #ffcc66;
+  --lcars-amber: #d6e4ff;
+  --lcars-coral: #cc6688;
+  --lcars-violet: #9999ff;
+}
+
+[data-lcars-theme="redalert"] {
+  --lcars-primary: #ff4444;
+  --lcars-secondary: #cc3333;
+  --lcars-accent: #ff9900;
+  --lcars-amber: #ffaaaa;
+  --lcars-coral: #ff6666;
+  --lcars-violet: #ff7755;
+}
+
+[data-lcars-theme="voyager"] {
+  --lcars-primary: #ff9966;
+  --lcars-secondary: #7788ee;
+  --lcars-accent: #55dddd;
+  --lcars-amber: #ffdd99;
+  --lcars-coral: #dd6677;
+  --lcars-violet: #bb88dd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--lcars-bg);
+  color: var(--lcars-amber);
+  font-family: var(--font-condensed);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Courbes intérieures concaves des coudes LCARS */
+.lcars-curve-tl {
+  background: radial-gradient(circle at 100% 100%, transparent 27.5px, var(--lcars-primary) 28px);
+}
+
+.lcars-curve-bl {
+  background: radial-gradient(circle at 100% 0%, transparent 27.5px, var(--lcars-secondary) 28px);
+}
+
+/* Barres de défilement discrètes pour les panneaux internes */
+.lcars-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.lcars-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+
+.lcars-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 153, 0, 0.45);
+  border-radius: 999px;
+}
+
+.lcars-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 153, 0, 0.75);
+}
+
+/* Respecter prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .lcars-spin {
+    animation: none !important;
+  }
+}
+
+@keyframes lcarsSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lcarsSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.lcars-spin {
+  animation: lcarsSpinSlow 42s linear infinite;
+}
+
+.lcars-spin-reverse {
+  animation: lcarsSpinReverse 60s linear infinite;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

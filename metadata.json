@@ -1,0 +1,6 @@
+{
+  "name": "LCARS PC Monitor",
+  "description": "Tableau de bord et fond d'écran animé Star Trek LCARS pour écran PC avec cadrans CPU, température, GPU, RAM, réseau et pont capteurs réel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
